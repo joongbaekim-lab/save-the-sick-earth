@@ -444,7 +444,7 @@ function finish(){
 
 /* ---------- records: a score, and a board of the ten best for solo and for dual ---------- */
 // GitHub version: paste the Google Apps Script web-app address between the quotes (the README explains how).
-const SHEET_URL="https://script.google.com/macros/s/AKfycbziU9bw1iIrcalg6fwQxUjla8IVFadlk66gV8ClO5EI2LB-CRDxLnlPrSYpRt24IQTZhQ/exec";
+const SHEET_URL="https://script.google.com/macros/s/AKfycbzSu42CkuO3-hVpVmEdGXJCLcUbOctqdur0i595sqEQ3J5EuumcS_KVpHMGqTpwOjOBhw/exec";
 const useSheet=/^https:\/\/script\.google\.com\//.test(SHEET_URL)&&!window.claude;
 let rdb=null, memRecs=[], bonus=0, lastBonus=0, boardMode='solo', lastKey=null;
 if(window.claude&&typeof claude.use==='function')claude.use('db').then(d=>{rdb=d}).catch(()=>{});
