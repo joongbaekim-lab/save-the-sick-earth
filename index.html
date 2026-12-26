@@ -14,7 +14,7 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:#cfeec0;color:var(--ink);font-family:"Gaegu","Comic Sans MS","Apple SD Gothic Neo","Malgun Gothic",sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-#bFull{position:absolute;right:15%;bottom:2.5%;font-size:clamp(8px,2.2cqw,22px);background:var(--paper);border:.14em solid var(--line);border-radius:1em;padding:.1em .8em;font-weight:700}
+#bFull{position:absolute;right:15%;bottom:2.5%;font-size:clamp(8px,3.52cqh,22px);background:var(--paper);border:.14em solid var(--line);border-radius:1em;padding:.1em .8em;font-weight:700}
 #rot{display:none;position:fixed;left:0;right:0;bottom:6vh;text-align:center;font-size:5vw;font-weight:700;padding:0 4vw}
 @media (orientation:portrait) and (max-width:700px){#rot{display:block}}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 #stage{position:relative;width:min(100vw,160vh);width:min(100vw,160dvh);container-type:size;aspect-ratio:16/10;background:var(--grass);overflow:hidden}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hud{position:absolute;top:2%;left:2%;right:2%;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;font-size:clamp(8px,2.75cqw,30px);font-weight:700;gap:.3em}
+.hud{position:absolute;top:2%;left:2%;right:2%;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;font-size:clamp(8px,4.4cqh,30px);font-weight:700;gap:.3em}
 .chip{background:var(--paper);border:.14em solid var(--line);border-radius:1em;padding:.1em .55em;display:flex;align-items:center;gap:.3em;line-height:1.2}
 .chip img{height:1.5em;width:1.5em;object-fit:cover;object-position:50% 12%;border-radius:50%;background:#fff}
 #time{min-width:2.9em;text-align:right;white-space:nowrap}
@@ -41,9 +41,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ctl{position:absolute;right:0;top:112%;display:flex;gap:.3em;pointer-events:auto}
 .ctl .chip{font-size:.72em;font-weight:700;padding:.1em .9em;cursor:pointer}
 .ctl #bExit{background:#fff0ee;border-color:#e02828;color:#c01f1f}
-#toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:clamp(12px,5.2cqw,54px);font-weight:700;background:rgba(255,250,240,.93);border:.12em solid var(--line);border-radius:1em;padding:.1em 1em;pointer-events:none;white-space:nowrap;animation:toast 1.9s ease-in forwards}
+#toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:clamp(12px,8.32cqh,54px);font-weight:700;background:rgba(255,250,240,.93);border:.12em solid var(--line);border-radius:1em;padding:.1em 1em;pointer-events:none;white-space:nowrap;animation:toast 1.9s ease-in forwards}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,-30%)}15%,70%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-70%)}}
-#lang{position:absolute;right:2%;bottom:2.5%;font-size:clamp(8px,2.2cqw,22px);background:var(--paper);border:.14em solid var(--line);border-radius:1em;padding:.1em .8em;font-weight:700}
+#lang{position:absolute;right:2%;bottom:2.5%;font-size:clamp(8px,3.52cqh,22px);background:var(--paper);border:.14em solid var(--line);border-radius:1em;padding:.1em .8em;font-weight:700}
 </style>
 <div id="rot" data-t="rot"></div>
 <div id="stage">
@@ -56,7 +56,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 
 <style>
-.panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6%;text-align:center;font-size:clamp(7px,2.6cqw,27px);padding:2%}
+.panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6%;text-align:center;font-size:clamp(7px,4.16cqh,27px);padding:2%}
 .panel[hidden]{display:none}
 .card{background:rgba(255,250,240,.93);border:.16em solid var(--line);border-radius:1.2em;padding:.5em 1.4em .8em;max-width:92%}
 h1{font-size:2em;margin:0;line-height:1.1}
@@ -211,11 +211,11 @@ h1{font-size:2em;margin:0;line-height:1.1}
 /* ---------- words ---------- */
 const T = {
   en:{title:'Save the Sick Earth',sub:'The Earth is sick because there is too much trash. Yeonu and Woohyun, grab your tongs and trash bags, and clean five places to help it get well!',pY:'Play as Yeonu',pW:'Play as Woohyun',pB:'Play together',
-      hint:'Solo: arrow keys or touch. Dual: Yeonu uses the arrow keys, Woohyun uses W A S D. A red circle on the ground means acid rain is about to fall there!',hintT:'Solo: put your thumb on the round pad at the bottom left (or anywhere on the screen) and slide it the way you want to walk. Dual: Woohyun slides on the left half, Yeonu on the right half. A red circle on the ground means acid rain is about to fall there!',rot:'Turn your phone sideways for a bigger game.',sub2:'The Earth is sick from too much trash. Help clean it up!',how:'How to play',close:'OK',musicOn:'♪ Music on',musicOff:'♪ Music off',records:'Records',save:'Save my record',nick:'Nickname',loading:'Loading…',empty:'No records yet. Be the first!',localNote:'These records are kept on this device only.',score:n=>`Score: ${n} pts`,bonus:n=>` · bonus +${n} for time and hearts`,pts:n=>`${n} pts`,allClear:'All clear',stageN:n=>`Stage ${n}`,fullOn:'Full screen',fullOff:'Leave full screen',pause:'Pause',exit:'Exit',paused:'Paused',quitQ:'Exit the game?',keep:'Keep playing',lgGood:'Good! Touch these',lgBad:'Bad! Stay away',rain:'Acid rain! Watch out!',faintH:'Oh no!',faintP:'You ran out of hearts. Try this stage again!',solo:'Solo play',dual:'Dual play',who:'Who will you be?',back:'Back',lgPick:'Pick up the trash',lgAvoid:'Stay away',lgFriend:'Friend',
+      hint:'Solo: arrow keys or touch. Dual: Yeonu uses the arrow keys, Woohyun uses W A S D. A red circle on the ground means acid rain is about to fall there!',hintT:'Solo: put your thumb on the round pad at the bottom left and slide it the way you want to walk. Dual: Woohyun uses the pad at the bottom left, Yeonu the one at the bottom right. A red circle on the ground means acid rain is about to fall there!',rot:'Turn your phone sideways for a bigger game.',sub2:'The Earth is sick from too much trash. Help clean it up!',how:'How to play',close:'OK',musicOn:'♪ Music on',musicOff:'♪ Music off',records:'Records',save:'Save my record',nick:'Nickname',loading:'Loading…',empty:'No records yet. Be the first!',localNote:'These records are kept on this device only.',score:n=>`Score: ${n} pts`,bonus:n=>` · bonus +${n} for time and hearts`,pts:n=>`${n} pts`,allClear:'All clear',stageN:n=>`Stage ${n}`,fullOn:'Full screen',fullOff:'Leave full screen',pause:'Pause',exit:'Exit',paused:'Paused',quitQ:'Exit the game?',keep:'Keep playing',lgGood:'Good! Touch these',lgBad:'Bad! Stay away',rain:'Acid rain! Watch out!',faintH:'Oh no!',faintP:'You ran out of hearts. Try this stage again!',solo:'Solo play',dual:'Dual play',who:'Who will you be?',back:'Back',lgPick:'Pick up the trash',lgAvoid:'Stay away',lgFriend:'Friend',
       done:'The Earth is all better!',better:'The Earth feels much better!',again:'Play again',home:'Choose player',y:'Yeonu',w:'Woohyun',
       total:n=>`You picked up ${n} pieces of trash in five places.`,places:['Park','Beach','Forest','City','Riverside'],stage:(n,p)=>`Stage ${n} of 5: ${p}`,info:(n,p,a,b)=>`Stage ${n}/5 · ${p} · ${a} of ${b} pieces`,sec:n=>`${n} sec`,pcs:n=>`${n} pcs`,clear:p=>`${p} is clean!`,clearSub:'The Earth feels a little better. Off to the next place!',next:'Next stage',almost:'Almost there!',more:n=>`Only ${n} more to pick up. Try this stage once more!`,retry:'Try again',lang:'한국어',credit:'Drawings by Yeonu',win:n=>`${n} wins the trophy!`,tie:'You both win the trophy!'},
   ko:{title:'아픈 지구를 구해요',sub:'쓰레기가 너무 많아서 지구가 아파요. 연우야, 우현아, 집게와 쓰레기봉투를 들고 다섯 곳을 청소해서 지구를 낫게 해 줘!',pY:'연우로 하기',pW:'우현이로 하기',pB:'둘이 같이 하기',
-      hint:'혼자: 방향키나 터치. 둘이: 연우는 방향키, 우현이는 W A S D. 땅에 빨간 동그라미가 생기면 그 자리에 산성비가 떨어져요!',hintT:'혼자: 왼쪽 아래 동그란 조종판(또는 화면 아무 데나)에 엄지를 대고 가고 싶은 쪽으로 밀어요. 둘이: 우현이는 화면 왼쪽 반, 연우는 오른쪽 반에서 밀어요. 땅에 빨간 동그라미가 생기면 그 자리에 산성비가 떨어져요!',rot:'휴대폰을 옆으로 돌리면 더 크게 할 수 있어요.',sub2:'쓰레기 때문에 지구가 아파요. 같이 깨끗이 청소해요!',how:'놀이 방법',close:'확인',musicOn:'♪ 음악 켜짐',musicOff:'♪ 음악 꺼짐',records:'기록판',save:'기록 남기기',nick:'별명',loading:'불러오는 중…',empty:'아직 기록이 없어요. 첫 기록을 남겨 보세요!',localNote:'이 기록은 이 기기에만 저장돼요.',score:n=>`점수: ${n}점`,bonus:n=>` · 시간·하트 보너스 +${n}`,pts:n=>`${n}점`,allClear:'완주',stageN:n=>`${n}단계`,fullOn:'전체화면',fullOff:'전체화면 끄기',pause:'멈춤',exit:'나가기',paused:'잠깐 멈춤',quitQ:'게임에서 나갈까요?',keep:'계속하기',lgGood:'좋아요! 만나면 도와줘요',lgBad:'나빠요! 피해요',rain:'산성비다! 조심해요!',faintH:'앗!',faintP:'하트가 다 떨어졌어요. 이 단계를 다시 해 봐요!',solo:'혼자 하기',dual:'둘이 하기',who:'누구로 할까요?',back:'뒤로',lgPick:'쓰레기를 주워요',lgAvoid:'피하기',lgFriend:'친구',
+      hint:'혼자: 방향키나 터치. 둘이: 연우는 방향키, 우현이는 W A S D. 땅에 빨간 동그라미가 생기면 그 자리에 산성비가 떨어져요!',hintT:'혼자: 왼쪽 아래 동그란 조종판에 엄지를 대고 가고 싶은 쪽으로 밀어요. 둘이: 우현이는 왼쪽 아래, 연우는 오른쪽 아래 조종판을 써요. 땅에 빨간 동그라미가 생기면 그 자리에 산성비가 떨어져요!',rot:'휴대폰을 옆으로 돌리면 더 크게 할 수 있어요.',sub2:'쓰레기 때문에 지구가 아파요. 같이 깨끗이 청소해요!',how:'놀이 방법',close:'확인',musicOn:'♪ 음악 켜짐',musicOff:'♪ 음악 꺼짐',records:'기록판',save:'기록 남기기',nick:'별명',loading:'불러오는 중…',empty:'아직 기록이 없어요. 첫 기록을 남겨 보세요!',localNote:'이 기록은 이 기기에만 저장돼요.',score:n=>`점수: ${n}점`,bonus:n=>` · 시간·하트 보너스 +${n}`,pts:n=>`${n}점`,allClear:'완주',stageN:n=>`${n}단계`,fullOn:'전체화면',fullOff:'전체화면 끄기',pause:'멈춤',exit:'나가기',paused:'잠깐 멈춤',quitQ:'게임에서 나갈까요?',keep:'계속하기',lgGood:'좋아요! 만나면 도와줘요',lgBad:'나빠요! 피해요',rain:'산성비다! 조심해요!',faintH:'앗!',faintP:'하트가 다 떨어졌어요. 이 단계를 다시 해 봐요!',solo:'혼자 하기',dual:'둘이 하기',who:'누구로 할까요?',back:'뒤로',lgPick:'쓰레기를 주워요',lgAvoid:'피하기',lgFriend:'친구',
       done:'지구가 다 나았어요!',better:'지구가 많이 나아졌어요!',again:'다시 하기',home:'처음으로',y:'연우',w:'우현',
       total:n=>`다섯 곳에서 쓰레기 ${n}개를 주웠어요.`,places:['공원','바닷가','숲','도시','강가'],stage:(n,p)=>`${n}단계: ${p}`,info:(n,p,a,b)=>`${n}/5단계 · ${p} · 쓰레기 ${a}/${b}개`,sec:n=>`${n}초`,pcs:n=>`${n}개`,clear:p=>`${p} 청소 끝!`,clearSub:'지구가 조금 나아졌어요. 다음 장소로 가요!',next:'다음 단계',almost:'거의 다 했어요!',more:n=>`${n}개만 더 주우면 돼요. 한 번 더 해 봐요!`,retry:'다시 도전',lang:'English',credit:'그림: 연우',win:n=>`${n} 트로피를 받았어요!`,tie:'둘 다 트로피를 받았어요!'}
 };
@@ -231,9 +231,14 @@ function applyLang(){
 }
 
 /* ---------- canvas ---------- */
-const W=960,H=600, cv=$('c'), g=cv.getContext('2d');
+const W=960,H=600; let VW=W; // W: width of one background tile; VW: how much of the stage the screen shows (wider on wide phones)
+const  cv=$('c'), g=cv.getContext('2d');
 function resize(){const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);}
-addEventListener('resize',resize);
+function fit(){ // the game area takes the screen's own shape, between 16:10 and a long phone held sideways
+  const vv=window.visualViewport,sw=vv?vv.width:innerWidth,sh=vv?vv.height:innerHeight,a=Math.max(1.6,Math.min(2.17,sw/sh));
+  VW=Math.round(H*a);const st=document.getElementById('stage');st.style.aspectRatio=String(a);st.style.width=Math.floor(Math.min(sw,sh*a))+'px';resize();
+}
+addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 
 /* small seeded random so the scribbles stay still */
 function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
@@ -377,7 +382,7 @@ function spawnTrash(offscreen){
   const kinds=STAGES[stage].kinds;
   for(let tries=0;tries<30;tries++){
     const x=BOUNDS.x0+20+Math.random()*(BOUNDS.x1-BOUNDS.x0-40), y=BOUNDS.y0+25+Math.random()*(BOUNDS.y1-BOUNDS.y0-35);
-    if(offscreen&&x>cam-70&&x<cam+W+70)continue;
+    if(offscreen&&x>cam-70&&x<cam+VW+70)continue;
     if(active().every(h=>Math.hypot(h.x-x,h.y-y)>130)&&trash.every(t=>Math.hypot(t.x-x,t.y-y)>150)){trash.push({x,y,k:kinds[Math.floor(Math.random()*kinds.length)],rot:(Math.random()-.5)*.7,age:0});return}
   }
 }
@@ -532,20 +537,24 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(false
 addEventListener('keyup',e=>keys.delete(e.code));
 addEventListener('blur',()=>keys.clear());
 const TOUCH=matchMedia('(pointer:coarse)').matches, sticks=new Map(); // in dual play each half of a touch screen is a drag-anywhere joystick
-function toScreen(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+function toScreen(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*VW,y:(e.clientY-r.top)/r.height*H}}
 function toWorld(e){const p=toScreen(e);return{x:p.x+cam,y:p.y}}
+const padPos=id=>({x:mode==='dual'&&id==='yeonu'?VW-125:125,y:H-120}); // solo: bottom left; dual: Woohyun bottom left, Yeonu bottom right
+function setStick(st,p){const c=padPos(st.id);let dx=p.x-c.x,dy=p.y-c.y;const m=Math.hypot(dx,dy);if(m>80){dx*=80/m;dy*=80/m}st.dx=dx;st.dy=dy}
 cv.addEventListener('pointerdown',e=>{if(state!=='play')return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
-  if(e.pointerType!=='mouse'){const p=toScreen(e);sticks.set(e.pointerId,{id:mode==='dual'?(p.x<W/2?'woohyun':'yeonu'):solo,ox:p.x,oy:p.y,dx:0,dy:0})}else target=toWorld(e)}); // touch: a thumb-stick wherever the thumb lands; mouse: walk to the pointer
+  if(e.pointerType==='mouse'){target=toWorld(e);return} // mouse: walk to the pointer
+  const p=toScreen(e),id=mode==='dual'?(p.x<VW/2?'woohyun':'yeonu'):solo;if(mode!=='dual'&&p.x>VW*.6)return; // touch: the stick does not move; the knob leans toward the thumb
+  const st={id,dx:0,dy:0};setStick(st,p);sticks.set(e.pointerId,st)});
 cv.addEventListener('pointermove',e=>{const st=sticks.get(e.pointerId);
-  if(st){const p=toScreen(e);st.dx=p.x-st.ox;st.dy=p.y-st.oy;const m=Math.hypot(st.dx,st.dy);if(m>80){st.ox+=st.dx*(1-80/m);st.oy+=st.dy*(1-80/m);st.dx*=80/m;st.dy*=80/m}}
-  else if(state==='play'&&target&&e.buttons)target=toWorld(e)});
+  if(st)setStick(st,toScreen(e));
+  else if(state==='play'&&target&&e.buttons&&e.pointerType==='mouse')target=toWorld(e)});
 ['pointerup','pointercancel','lostpointercapture'].forEach(n=>cv.addEventListener(n,e=>sticks.delete(e.pointerId)));
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 function dirFor(h){
   let dx=0,dy=0;const arrows=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'],wasd=['KeyA','KeyD','KeyW','KeyS'];
   const mine=mode==='dual'?(h.id==='yeonu'?arrows:wasd):arrows.concat(wasd);
   mine.forEach(k=>{if(keys.has(k)){dx+=MOVE[k][0];dy+=MOVE[k][1]}});
-  if(!dx&&!dy)for(const st of sticks.values())if(st.id===h.id){const m=Math.hypot(st.dx,st.dy);if(m>14)return[st.dx/m,st.dy/m]}
+  if(!dx&&!dy)for(const st of sticks.values())if(st.id===h.id){const m=Math.hypot(st.dx,st.dy);if(m>18)return[st.dx/m,st.dy/m]}
   if(!dx&&!dy&&target&&(mode==='solo'||h.id==='yeonu')){const tx=target.x-h.face*45,ty=target.y+12,d=Math.hypot(tx-h.x,ty-h.y);if(d>7){dx=(tx-h.x)/d;dy=(ty-h.y)/d}else target=null}
   return[dx,dy];
 }
@@ -558,7 +567,7 @@ function update(dt){
   if(state!=='play'){heroes.forEach(h=>{h.moving=false});return}
   timeLeft-=dt;spawnT+=dt;
   if(spawnT>.55&&trash.length<trashCap){spawnT=0;spawnTrash(true)}
-  const act=active(),two=act.length>1,lo=two?Math.max(BOUNDS.x0,cam+50):BOUNDS.x0,hi=two?Math.min(BOUNDS.x1,cam+W-50):BOUNDS.x1; // in dual play nobody can walk off the screen
+  const act=active(),two=act.length>1,lo=two?Math.max(BOUNDS.x0,cam+50):BOUNDS.x0,hi=two?Math.min(BOUNDS.x1,cam+VW-50):BOUNDS.x1; // in dual play nobody can walk off the screen
   act.forEach(h=>{
     let[dx,dy]=dirFor(h);h.inv=Math.max(0,h.inv-dt);h.stun=Math.max(0,h.stun-dt);h.shield=Math.max(0,h.shield-dt);if(h.stun>0)dx=dy=0;
     if(h.faint>0){dx=dy=0;if((h.faint-=dt)<=0){h.hearts=1;h.inv=2.5;updateHud()}} /* in dual play a fainted hero gets back up with one heart */ const m=Math.hypot(dx,dy),sp=245;
@@ -569,7 +578,7 @@ function update(dt){
     if(h.faint<=0)for(let k=trash.length-1;k>=0;k--){const t=trash[k];if(t&&(Math.hypot(t.x-tx,t.y-ty)<46||Math.hypot(t.x-h.x,t.y-(h.y-20))<42))collect(h,t)}
   });
   const focus=act.reduce((a,h)=>a+h.x,0)/act.length+(two?0:act[0].face*70); // the camera follows the heroes
-  cam+=(clamp(focus-W/2,0,WW-W)-cam)*Math.min(1,dt*5);
+  cam+=(clamp(focus-VW/2,0,WW-VW)-cam)*Math.min(1,dt*5);
   const up=act.filter(h=>h.faint<=0);
   enemies.forEach(e=>{
     if(e.type==='monster'){ // monsters chase a hero who comes close
@@ -583,20 +592,20 @@ function update(dt){
   if(!rain.on&&rain.t<=0){rain.on=true;rain.t=5+stage;rain.next=.8;toast(T[lang].rain,true);beep(140,.4)}
   else if(rain.on&&rain.t<=0){rain.on=false;rain.t=12-stage*1.5}
   if(rain.on&&(rain.next-=dt)<=0){rain.next=.5-stage*.06;const aim=up.length&&Math.random()<.4?up[Math.floor(Math.random()*up.length)]:null;
-    drops.push({x:aim?aim.x+(Math.random()-.5)*60:cam+40+Math.random()*(W-80),y:aim?aim.y:BOUNDS.y0+20+Math.random()*(BOUNDS.y1-BOUNDS.y0-20),t:1.05,splash:0})}
+    drops.push({x:aim?aim.x+(Math.random()-.5)*60:cam+40+Math.random()*(VW-80),y:aim?aim.y:BOUNDS.y0+20+Math.random()*(BOUNDS.y1-BOUNDS.y0-20),t:1.05,splash:0})}
   drops.forEach(d=>{if(d.t>0){if((d.t-=dt)<=0){d.splash=.4;beep(300,.05);up.forEach(h=>{if(Math.hypot(h.x-d.x,(h.y-d.y)*1.6)<50){if(h.shield>0)pops.push({x:h.x,y:h.y-150,t:0,col:'#1fa84f',txt:'☂'});else hurt(h,d.x)}})}}else d.splash-=dt});
   drops=drops.filter(d=>d.t>0||d.splash>0);
   // good things: the recycling bin friend, umbrellas and hearts
   goodies=goodies.filter(o=>(o.t-=dt)>0);
   if((goodT-=dt)<=0&&goodies.length<2){goodT=7.5;let kind=['bin','umbrella','heart'][goodN++%3];if(kind==='heart'&&act.every(h=>h.hearts>=3))kind='bin';
-    goodies.push({kind,x:clamp(cam+120+Math.random()*(W-240),BOUNDS.x0+40,BOUNDS.x1-40),y:BOUNDS.y0+50+Math.random()*(BOUNDS.y1-BOUNDS.y0-70),t:9})}
+    goodies.push({kind,x:clamp(cam+120+Math.random()*(VW-240),BOUNDS.x0+40,BOUNDS.x1-40),y:BOUNDS.y0+50+Math.random()*(BOUNDS.y1-BOUNDS.y0-70),t:9})}
   goodies.forEach(o=>{const h=up.find(h=>Math.hypot(h.x-o.x,h.y-o.y)<62);if(!h)return;o.t=0;
     if(o.kind==='bin')[...trash].sort((a,b)=>Math.hypot(a.x-h.x,a.y-h.y)-Math.hypot(b.x-h.x,b.y-h.y)).slice(0,3).forEach(t=>collect(h,t));
     else if(o.kind==='umbrella')h.shield=8;else h.hearts=Math.min(3,h.hearts+1);
     pops.push({x:o.x,y:o.y-70,t:0,col:'#1fa84f',txt:o.kind==='heart'?'+♥':o.kind==='umbrella'?'☂':'♥'});tune([784,988,1175]);updateHud()});
   const want=Math.min(3,Math.floor(stageGot/stageGoal()*4)),list=STAGE_ANIMALS[stage];
-  while(animals.length<want){const left=Math.random()<.5;animals.push({kind:list[animals.length%list.length],x:left?cam-30:cam+W+30,y:BOUNDS.y0+40+Math.random()*300,tx:cam+(left?200:760),ty:300+Math.random()*200,t:3,face:left?1:-1,hop:Math.random()*6})}
-  animals.forEach(a=>{wander(a,dt,60,cam+60,cam+W-60);a.hop+=dt*7});
+  while(animals.length<want){const left=Math.random()<.5;animals.push({kind:list[animals.length%list.length],x:left?cam-30:cam+VW+30,y:BOUNDS.y0+40+Math.random()*300,tx:cam+(left?200:760),ty:300+Math.random()*200,t:3,face:left?1:-1,hop:Math.random()*6})}
+  animals.forEach(a=>{wander(a,dt,60,cam+60,cam+VW-60);a.hop+=dt*7});
   $('time').textContent=T[lang].sec(Math.max(0,Math.ceil(timeLeft)));$('time').classList.toggle('low',timeLeft<=10);
   if(stageGot>=stageGoal())stageOver(true);else if(timeLeft<=0){stageOver(false)}
   else if(act.every(h=>h.hearts<=0)){stageOver(false,'faint')}
@@ -615,7 +624,7 @@ function drawHero(h){
   if(h.faint>0){g.fillStyle='#3d3a36';g.font='700 30px Gaegu, sans-serif';g.textAlign='center';g.fillText('z Z',h.x+40,h.y-70-Math.sin(clock*3)*6)}
 }
 function drawEarth(){ // the Earth watches from the sky and perks up as it gets cleaner
-  let im=FACES[faceNow()];if(!im.complete||!im.naturalWidth)im=imgs.earth;if(!im.complete||!im.naturalWidth)return;const hp=health(),hh=118,ww=hh*im.naturalWidth/im.naturalHeight,x=415,y=166;
+  let im=FACES[faceNow()];if(!im.complete||!im.naturalWidth)im=imgs.earth;if(!im.complete||!im.naturalWidth)return;const hp=health(),hh=118,ww=hh*im.naturalWidth/im.naturalHeight,x=VW*.43,y=166;
   const sway=Math.sin(clock*(1.2+hp*2.5))*(.13-.07*hp),hop=hp>=1?Math.abs(Math.sin(clock*5))*8:0,sc=1+Math.sin(earthPop*3.14)*.12;
   g.save();g.translate(x,y-hop);g.rotate(sway);g.scale(sc,sc);g.drawImage(im,-ww/2,-hh/2,ww,hh);g.restore();
   g.font='700 26px Gaegu, sans-serif';g.textAlign='center';
@@ -624,16 +633,16 @@ function drawEarth(){ // the Earth watches from the sky and perks up as it gets 
 }
 function drawScene(){ // still sky, slow clouds, then ground tiles that scroll with the camera (every other tile is mirrored so the joins match)
   const c=state==='title'?0:cam,tile=place(state==='title'?0:stage);
-  g.drawImage(SKY,0,0,W,160);
+  g.drawImage(SKY,0,0,VW,160);
   for(let i=0;i<5;i++){const x=((i*330+60-c*.3-clock*6)%1500+1500)%1500-130;g.drawImage(CLOUD,x,18+(i%3)*22,120,60)}
-  for(let i=Math.floor(c/W);i*W<c+W;i++){const x=Math.round(i*W-c);if(i%2){g.save();g.translate(x+W,0);g.scale(-1,1);g.drawImage(tile,0,0,W,H);g.restore()}else g.drawImage(tile,x,0,W,H)}
+  for(let i=Math.floor(c/W);i*W<c+VW;i++){const x=Math.round(i*W-c);if(i%2){g.save();g.translate(x+W,0);g.scale(-1,1);g.drawImage(tile,0,0,W,H);g.restore()}else g.drawImage(tile,x,0,W,H)}
 }
 function draw(){
-  const s=cv.width/W;g.setTransform(s,0,0,s,0,0);drawScene();
+  const s=cv.width/VW;g.setTransform(s,0,0,s,0,0);drawScene();
   if(state==='title')return;
   drawEarth();
   g.save();g.translate(-cam,0);
-  const things=[],seen=o=>o.x>cam-140&&o.x<cam+W+140;
+  const things=[],seen=o=>o.x>cam-140&&o.x<cam+VW+140;
   const shadow=(x,y,w)=>{g.fillStyle='rgba(60,90,50,.2)';g.beginPath();g.ellipse(x,y,w,w*.3,0,0,6.283);g.fill()};
   const ring=(x,y,w,col)=>{g.strokeStyle=col;g.lineWidth=5;g.globalAlpha=.45+.35*Math.sin(clock*7);g.beginPath();g.ellipse(x,y,w,w*.32,0,0,6.283);g.stroke();g.globalAlpha=1};
   trash.filter(seen).forEach(t=>things.push({y:t.y+12,d(){const e=Math.min(1,t.age*5)*(1+Math.sin(clock*4+t.x)*.05);g.save();g.translate(t.x,t.y);g.rotate(t.rot);g.scale(e,e);g.drawImage(TRASH[t.k],-48,-48,96,96);g.restore()}}));
@@ -651,15 +660,15 @@ function draw(){
   drops.filter(d=>d.t>0&&seen(d)).forEach(d=>g.drawImage(DROP,d.x-26,d.y-64-(d.t/1.05)*560,52,68));
   pops.forEach(p=>{g.globalAlpha=1-p.t/.8;g.fillStyle=p.col;g.font='700 36px Gaegu, sans-serif';g.textAlign='center';g.fillText(p.txt||'+1',p.x,p.y-20-p.t*50);g.globalAlpha=1});
   g.restore();
-  if(rain.on&&state==='play'){g.fillStyle='rgba(40,60,40,.17)';g.fillRect(0,0,W,H);g.strokeStyle='rgba(150,200,20,.35)';g.lineWidth=3;for(let i=0;i<26;i++){const x=(i*97+clock*90)%(W+80)-40,y=(i*53+clock*900)%(H+60)-30;g.beginPath();g.moveTo(x,y);g.lineTo(x-8,y+26);g.stroke()}}
+  if(rain.on&&state==='play'){g.fillStyle='rgba(40,60,40,.17)';g.fillRect(0,0,VW,H);g.strokeStyle='rgba(150,200,20,.35)';g.lineWidth=3;for(let i=0;i<26;i++){const x=(i*97+clock*90)%(VW+80)-40,y=(i*53+clock*900)%(H+60)-30;g.beginPath();g.moveTo(x,y);g.lineTo(x-8,y+26);g.stroke()}}
   if(state==='play'&&TOUCH){ // thumb-sticks on a touch screen: one at the bottom left in solo play, one in each bottom corner in dual play
     const pad=(x,y,dx,dy,id,on)=>{g.globalAlpha=on?.8:.5;g.fillStyle='rgba(255,250,240,.8)';g.strokeStyle='rgba(45,42,40,.85)';g.lineWidth=5;g.beginPath();g.arc(x,y,84,0,6.283);g.fill();g.stroke();
       g.fillStyle='rgba(45,42,40,.55)';[[0,-1],[1,0],[0,1],[-1,0]].forEach(([ax,ay])=>{g.beginPath();g.moveTo(x+ax*72,y+ay*72);g.lineTo(x+ax*56-ay*11,y+ay*56+ax*11);g.lineTo(x+ax*56+ay*11,y+ay*56-ax*11);g.fill()});
-      g.fillStyle=id==='yeonu'?'#ee8fe0':'#ffe45c';g.beginPath();g.arc(x+dx*.6,y+dy*.6,36,0,6.283);g.fill();g.stroke();g.globalAlpha=1};
-    (mode==='dual'?['woohyun','yeonu']:[solo]).forEach((id,i)=>{const st=[...sticks.values()].find(s=>s.id===id);if(st)pad(st.ox,st.oy,st.dx,st.dy,id,true);else pad(i?W-125:125,H-120,0,0,id,false)});
+      g.fillStyle=id==='yeonu'?'#ee8fe0':'#ffe45c';g.beginPath();g.arc(x+dx*.62,y+dy*.62,36,0,6.283);g.fill();g.stroke();g.globalAlpha=1};
+    (mode==='dual'?['woohyun','yeonu']:[solo]).forEach(id=>{const st=[...sticks.values()].find(s=>s.id===id),c=padPos(id);pad(c.x,c.y,st?st.dx:0,st?st.dy:0,id,!!st)});
   }
-  if(state==='play'&&trash.length&&!trash.some(t=>t.x>cam+20&&t.x<cam+W-20)){ // nothing left on screen: point the way to more trash
-    const right=trash.filter(t=>t.x>cam+W/2).length>=trash.length/2,x=(right?W-70:70)+Math.sin(clock*6)*10*(right?1:-1),d=right?1:-1;
+  if(state==='play'&&trash.length&&!trash.some(t=>t.x>cam+20&&t.x<cam+VW-20)){ // nothing left on screen: point the way to more trash
+    const right=trash.filter(t=>t.x>cam+VW/2).length>=trash.length/2,x=(right?VW-70:70)+Math.sin(clock*6)*10*(right?1:-1),d=right?1:-1;
     g.fillStyle='rgba(255,250,240,.95)';g.strokeStyle='rgba(45,42,40,.9)';g.lineWidth=5;g.lineJoin='round';g.beginPath();g.moveTo(x+34*d,360);g.lineTo(x,326);g.lineTo(x,346);g.lineTo(x-34*d,346);g.lineTo(x-34*d,374);g.lineTo(x,374);g.lineTo(x,394);g.closePath();g.fill();g.stroke();
   }
 }
@@ -703,7 +712,7 @@ $('bResume').addEventListener('click',resume);
 $('lang').addEventListener('click',()=>{lang=lang==='en'?'ko':'en';store.set('cleanup-lang',lang);applyLang()});
 [['lg1',[TRASH[0],TRASH[2],TRASH[9],TRASH[13]]],['lg2',[MONSTER,SMOG,DROP]],['lg3',[FRIEND,UMB_ITEM,HEART]]].forEach(([id,list])=>list.forEach(sp=>{const im=new Image();im.alt='';im.src=sp.toDataURL();$(id).appendChild(im)}));
 window.claude?.hot?.snapshot?.(()=>({lang}));
-function boot(d){if(d&&d.lang&&T[d.lang])lang=d.lang;if(TOUCH)$('hint').dataset.t='hintT';heroes=[hero('yeonu'),hero('woohyun')];applyLang();resize();requestAnimationFrame(frame)}
+function boot(d){if(d&&d.lang&&T[d.lang])lang=d.lang;if(TOUCH)$('hint').dataset.t='hintT';heroes=[hero('yeonu'),hero('woohyun')];applyLang();fit();requestAnimationFrame(frame)}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 </script>
 </body>
