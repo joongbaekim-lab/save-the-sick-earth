@@ -14,6 +14,7 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:#cfeec0;color:var(--ink);font-family:"Gaegu","Comic Sans MS","Apple SD Gothic Neo","Malgun Gothic",sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#bFull{position:absolute;right:15%;bottom:2.5%;font-size:clamp(8px,2.2cqw,22px);background:var(--paper);border:.14em solid var(--line);border-radius:1em;padding:.1em .8em;font-weight:700}
 #rot{display:none;position:fixed;left:0;right:0;bottom:6vh;text-align:center;font-size:5vw;font-weight:700;padding:0 4vw}
 @media (orientation:portrait) and (max-width:700px){#rot{display:block}}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -50,7 +51,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="hud" id="hud" hidden>
     <div class="chip" id="chip1"><img src="yeonu.png" alt=""><span id="n1"></span> <span id="s1">0</span><span class="hp" id="h1"></span></div>
     <div class="midcol"><div class="chip mid"><img src="earth.png" alt="" id="hudEarth"><span class="bar" role="progressbar" aria-label="Earth get-well meter" id="barWrap"><i id="bar"></i></span><span id="time"></span></div><div class="chip small" id="stageInfo"></div></div>
-    <div class="ctl"><button class="chip small" id="bMusic"></button><button class="chip small" id="bPause" data-t="pause"></button><button class="chip small" id="bExit" data-t="exit"></button></div>
+    <div class="ctl"><button class="chip small fs" id="bFull2"></button><button class="chip small" id="bMusic"></button><button class="chip small" id="bPause" data-t="pause"></button><button class="chip small" id="bExit" data-t="exit"></button></div>
     <div class="chip" id="chip2"><img src="woohyun.png" alt=""><span id="n2"></span> <span id="s2">0</span><span class="hp" id="h2"></span></div>
   </div>
 
@@ -63,10 +64,10 @@ h1{font-size:2em;margin:0;line-height:1.1}
 .heroes{display:flex;justify-content:center;align-items:flex-end;gap:6%;height:26%;min-height:40px}
 .btn img{height:1.5em;vertical-align:middle;margin-right:.3em}
 .who{align-self:center;font-weight:700}
-#title{justify-content:space-between;padding:2.5% 2% 3.5%;gap:0}
+#title{justify-content:space-between;padding:2% 2% 7.5%;gap:0}
 .logo{font-size:3.5em;letter-spacing:.02em;color:#2f6fd6;text-shadow:.05em 0 0 #fff,-.05em 0 0 #fff,0 .05em 0 #fff,0 -.05em 0 #fff,.04em .04em 0 #fff,-.04em .04em 0 #fff,.04em -.04em 0 #fff,-.04em -.04em 0 #fff,0 .11em 0 rgba(45,42,40,.35)}
 .tag{margin:0;background:rgba(255,250,240,.94);border:.14em solid var(--line);border-radius:1em;padding:.05em 1em;font-size:1.15em;font-weight:700}
-#title .heroes{height:46%;gap:4%;width:100%}
+#title .heroes{height:44%;gap:4%;width:100%}
 #title .heroes .earth{height:74%}
 .btns.big{gap:.8em;align-items:center}
 .btns.big .btn{font-size:1.55em;padding:.2em 1.3em;box-shadow:0 .16em 0 rgba(45,42,40,.45)}
@@ -201,6 +202,7 @@ h1{font-size:2em;margin:0;line-height:1.1}
       <div class="btns"><button class="btn t" id="bBoardClose" data-t="close"></button></div>
     </div>
   </div>
+  <button class="fs" id="bFull"></button>
   <button id="lang"></button>
 </div>
 
@@ -209,11 +211,11 @@ h1{font-size:2em;margin:0;line-height:1.1}
 /* ---------- words ---------- */
 const T = {
   en:{title:'Save the Sick Earth',sub:'The Earth is sick because there is too much trash. Yeonu and Woohyun, grab your tongs and trash bags, and clean five places to help it get well!',pY:'Play as Yeonu',pW:'Play as Woohyun',pB:'Play together',
-      hint:'Solo: arrow keys or touch. Dual: Yeonu uses the arrow keys, Woohyun uses W A S D. A red circle on the ground means acid rain is about to fall there!',hintT:'Solo: touch and hold where you want to walk. Dual: Woohyun drags a thumb on the left half of the screen, Yeonu on the right half. A red circle on the ground means acid rain is about to fall there!',rot:'Turn your phone sideways for a bigger game.',sub2:'The Earth is sick from too much trash. Help clean it up!',how:'How to play',close:'OK',musicOn:'♪ Music on',musicOff:'♪ Music off',records:'Records',save:'Save my record',nick:'Nickname',loading:'Loading…',empty:'No records yet. Be the first!',localNote:'These records are kept on this device only.',score:n=>`Score: ${n} pts`,bonus:n=>` · bonus +${n} for time and hearts`,pts:n=>`${n} pts`,allClear:'All clear',stageN:n=>`Stage ${n}`,pause:'Pause',exit:'Exit',paused:'Paused',quitQ:'Exit the game?',keep:'Keep playing',lgGood:'Good! Touch these',lgBad:'Bad! Stay away',rain:'Acid rain! Watch out!',faintH:'Oh no!',faintP:'You ran out of hearts. Try this stage again!',solo:'Solo play',dual:'Dual play',who:'Who will you be?',back:'Back',lgPick:'Pick up the trash',lgAvoid:'Stay away',lgFriend:'Friend',
+      hint:'Solo: arrow keys or touch. Dual: Yeonu uses the arrow keys, Woohyun uses W A S D. A red circle on the ground means acid rain is about to fall there!',hintT:'Solo: put your thumb on the round pad at the bottom left (or anywhere on the screen) and slide it the way you want to walk. Dual: Woohyun slides on the left half, Yeonu on the right half. A red circle on the ground means acid rain is about to fall there!',rot:'Turn your phone sideways for a bigger game.',sub2:'The Earth is sick from too much trash. Help clean it up!',how:'How to play',close:'OK',musicOn:'♪ Music on',musicOff:'♪ Music off',records:'Records',save:'Save my record',nick:'Nickname',loading:'Loading…',empty:'No records yet. Be the first!',localNote:'These records are kept on this device only.',score:n=>`Score: ${n} pts`,bonus:n=>` · bonus +${n} for time and hearts`,pts:n=>`${n} pts`,allClear:'All clear',stageN:n=>`Stage ${n}`,fullOn:'Full screen',fullOff:'Leave full screen',pause:'Pause',exit:'Exit',paused:'Paused',quitQ:'Exit the game?',keep:'Keep playing',lgGood:'Good! Touch these',lgBad:'Bad! Stay away',rain:'Acid rain! Watch out!',faintH:'Oh no!',faintP:'You ran out of hearts. Try this stage again!',solo:'Solo play',dual:'Dual play',who:'Who will you be?',back:'Back',lgPick:'Pick up the trash',lgAvoid:'Stay away',lgFriend:'Friend',
       done:'The Earth is all better!',better:'The Earth feels much better!',again:'Play again',home:'Choose player',y:'Yeonu',w:'Woohyun',
       total:n=>`You picked up ${n} pieces of trash in five places.`,places:['Park','Beach','Forest','City','Riverside'],stage:(n,p)=>`Stage ${n} of 5: ${p}`,info:(n,p,a,b)=>`Stage ${n}/5 · ${p} · ${a} of ${b} pieces`,sec:n=>`${n} sec`,pcs:n=>`${n} pcs`,clear:p=>`${p} is clean!`,clearSub:'The Earth feels a little better. Off to the next place!',next:'Next stage',almost:'Almost there!',more:n=>`Only ${n} more to pick up. Try this stage once more!`,retry:'Try again',lang:'한국어',credit:'Drawings by Yeonu',win:n=>`${n} wins the trophy!`,tie:'You both win the trophy!'},
   ko:{title:'아픈 지구를 구해요',sub:'쓰레기가 너무 많아서 지구가 아파요. 연우야, 우현아, 집게와 쓰레기봉투를 들고 다섯 곳을 청소해서 지구를 낫게 해 줘!',pY:'연우로 하기',pW:'우현이로 하기',pB:'둘이 같이 하기',
-      hint:'혼자: 방향키나 터치. 둘이: 연우는 방향키, 우현이는 W A S D. 땅에 빨간 동그라미가 생기면 그 자리에 산성비가 떨어져요!',hintT:'혼자: 가고 싶은 곳을 꾹 눌러요. 둘이: 우현이는 화면 왼쪽 반, 연우는 오른쪽 반을 손가락으로 밀어서 움직여요. 땅에 빨간 동그라미가 생기면 그 자리에 산성비가 떨어져요!',rot:'휴대폰을 옆으로 돌리면 더 크게 할 수 있어요.',sub2:'쓰레기 때문에 지구가 아파요. 같이 깨끗이 청소해요!',how:'놀이 방법',close:'확인',musicOn:'♪ 음악 켜짐',musicOff:'♪ 음악 꺼짐',records:'기록판',save:'기록 남기기',nick:'별명',loading:'불러오는 중…',empty:'아직 기록이 없어요. 첫 기록을 남겨 보세요!',localNote:'이 기록은 이 기기에만 저장돼요.',score:n=>`점수: ${n}점`,bonus:n=>` · 시간·하트 보너스 +${n}`,pts:n=>`${n}점`,allClear:'완주',stageN:n=>`${n}단계`,pause:'멈춤',exit:'나가기',paused:'잠깐 멈춤',quitQ:'게임에서 나갈까요?',keep:'계속하기',lgGood:'좋아요! 만나면 도와줘요',lgBad:'나빠요! 피해요',rain:'산성비다! 조심해요!',faintH:'앗!',faintP:'하트가 다 떨어졌어요. 이 단계를 다시 해 봐요!',solo:'혼자 하기',dual:'둘이 하기',who:'누구로 할까요?',back:'뒤로',lgPick:'쓰레기를 주워요',lgAvoid:'피하기',lgFriend:'친구',
+      hint:'혼자: 방향키나 터치. 둘이: 연우는 방향키, 우현이는 W A S D. 땅에 빨간 동그라미가 생기면 그 자리에 산성비가 떨어져요!',hintT:'혼자: 왼쪽 아래 동그란 조종판(또는 화면 아무 데나)에 엄지를 대고 가고 싶은 쪽으로 밀어요. 둘이: 우현이는 화면 왼쪽 반, 연우는 오른쪽 반에서 밀어요. 땅에 빨간 동그라미가 생기면 그 자리에 산성비가 떨어져요!',rot:'휴대폰을 옆으로 돌리면 더 크게 할 수 있어요.',sub2:'쓰레기 때문에 지구가 아파요. 같이 깨끗이 청소해요!',how:'놀이 방법',close:'확인',musicOn:'♪ 음악 켜짐',musicOff:'♪ 음악 꺼짐',records:'기록판',save:'기록 남기기',nick:'별명',loading:'불러오는 중…',empty:'아직 기록이 없어요. 첫 기록을 남겨 보세요!',localNote:'이 기록은 이 기기에만 저장돼요.',score:n=>`점수: ${n}점`,bonus:n=>` · 시간·하트 보너스 +${n}`,pts:n=>`${n}점`,allClear:'완주',stageN:n=>`${n}단계`,fullOn:'전체화면',fullOff:'전체화면 끄기',pause:'멈춤',exit:'나가기',paused:'잠깐 멈춤',quitQ:'게임에서 나갈까요?',keep:'계속하기',lgGood:'좋아요! 만나면 도와줘요',lgBad:'나빠요! 피해요',rain:'산성비다! 조심해요!',faintH:'앗!',faintP:'하트가 다 떨어졌어요. 이 단계를 다시 해 봐요!',solo:'혼자 하기',dual:'둘이 하기',who:'누구로 할까요?',back:'뒤로',lgPick:'쓰레기를 주워요',lgAvoid:'피하기',lgFriend:'친구',
       done:'지구가 다 나았어요!',better:'지구가 많이 나아졌어요!',again:'다시 하기',home:'처음으로',y:'연우',w:'우현',
       total:n=>`다섯 곳에서 쓰레기 ${n}개를 주웠어요.`,places:['공원','바닷가','숲','도시','강가'],stage:(n,p)=>`${n}단계: ${p}`,info:(n,p,a,b)=>`${n}/5단계 · ${p} · 쓰레기 ${a}/${b}개`,sec:n=>`${n}초`,pcs:n=>`${n}개`,clear:p=>`${p} 청소 끝!`,clearSub:'지구가 조금 나아졌어요. 다음 장소로 가요!',next:'다음 단계',almost:'거의 다 했어요!',more:n=>`${n}개만 더 주우면 돼요. 한 번 더 해 봐요!`,retry:'다시 도전',lang:'English',credit:'그림: 연우',win:n=>`${n} 트로피를 받았어요!`,tie:'둘 다 트로피를 받았어요!'}
 };
@@ -224,7 +226,7 @@ function applyLang(){
   const t=T[lang]; document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
   $('n1').textContent=t.y; $('n2').textContent=t.w; $('lang').textContent=t.lang;
-  showMusic();$('nick').placeholder=t.nick;if(!$('board').hidden)showBoard(boardMode);
+  showMusic();showFull();$('nick').placeholder=t.nick;if(!$('board').hidden)showBoard(boardMode);
   if(state==='end') showEndText(); if(state==='clear') showClearText(); if(heroes.length&&state!=='title') updateHud();
 }
 
@@ -391,7 +393,7 @@ function startStage(){
   for(let i=0;i<ns;i++)enemies.push({type:'smog',x:1000+i*(WW-1200)/ns,y:300,y0:290+(i%2)*160,vx:(i%2?1:-1)*(105+stage*10),ph:i*3,face:1});
   sticks.clear();trash=[];pops=[];timeLeft=GAME_TIME;stageGot=0;spawnT=0;target=null;keys.clear();
   trashCap=Math.round(stageGoal()*.6)+10;for(let i=0;i<trashCap;i++)spawnTrash(false);
-  state='play';['title','end','clear','how','pause','board'].forEach(id=>$(id).hidden=true);$('hud').hidden=false;$('lang').hidden=true;updateHud();
+  state='play';['title','end','clear','how','pause','board'].forEach(id=>$(id).hidden=true);$('hud').hidden=false;$('lang').hidden=true;updateHud();showFull();
   toast(T[lang].stage(stage+1,T[lang].places[stage]));
 }
 function toast(txt,bad){const t=$('toast');t.textContent=txt;t.style.color=bad?'#c01f1f':'';t.hidden=true;void t.offsetWidth;t.hidden=false;clearTimeout(toast.tm);toast.tm=setTimeout(()=>t.hidden=true,1900)}
@@ -427,7 +429,7 @@ function showClearText(){
 function stageOver(ok,why=''){
   failWhy=why;lastBonus=ok?Math.max(0,Math.ceil(timeLeft))*5+active().reduce((a,h)=>a+Math.max(0,h.hearts),0)*20:0;bonus+=lastBonus;
   if(ok&&stage===4)return finish();
-  cleared=ok;state='clear';showClearText();if(ok)$('saveBox').hidden=true;else offerSave($('saveSlot2'));$('clear').hidden=false;$('hud').hidden=true;$('lang').hidden=false;$('toast').hidden=true;
+  cleared=ok;state='clear';showClearText();if(ok)$('saveBox').hidden=true;else offerSave($('saveSlot2'));$('clear').hidden=false;$('hud').hidden=true;$('lang').hidden=false;setTimeout(showFull,0);$('toast').hidden=true;
   if(ok){heroes.forEach(h=>h.happy=1);tune([523,659,784])}
 }
 function showEndText(){
@@ -439,7 +441,7 @@ function showEndText(){
 }
 function finish(){
   state='end';offerSave($('saveSlot'));
-  showEndText();$('end').hidden=false;$('hud').hidden=true;$('lang').hidden=false;$('toast').hidden=true;heroes.forEach(h=>h.happy=1);tune([523,659,784,1047]);
+  showEndText();$('end').hidden=false;$('hud').hidden=true;$('lang').hidden=false;setTimeout(showFull,0);$('toast').hidden=true;heroes.forEach(h=>h.happy=1);tune([523,659,784,1047]);
 }
 
 /* ---------- records: a score, and a board of the ten best for solo and for dual ---------- */
@@ -533,9 +535,9 @@ const TOUCH=matchMedia('(pointer:coarse)').matches, sticks=new Map(); // in dual
 function toScreen(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
 function toWorld(e){const p=toScreen(e);return{x:p.x+cam,y:p.y}}
 cv.addEventListener('pointerdown',e=>{if(state!=='play')return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
-  if(mode==='dual'&&e.pointerType!=='mouse'){const p=toScreen(e);sticks.set(e.pointerId,{id:p.x<W/2?'woohyun':'yeonu',ox:p.x,oy:p.y,dx:0,dy:0})}else target=toWorld(e)});
+  if(e.pointerType!=='mouse'){const p=toScreen(e);sticks.set(e.pointerId,{id:mode==='dual'?(p.x<W/2?'woohyun':'yeonu'):solo,ox:p.x,oy:p.y,dx:0,dy:0})}else target=toWorld(e)}); // touch: a thumb-stick wherever the thumb lands; mouse: walk to the pointer
 cv.addEventListener('pointermove',e=>{const st=sticks.get(e.pointerId);
-  if(st){const p=toScreen(e);st.dx=p.x-st.ox;st.dy=p.y-st.oy;const m=Math.hypot(st.dx,st.dy);if(m>70){st.ox+=st.dx*(1-70/m);st.oy+=st.dy*(1-70/m);st.dx*=70/m;st.dy*=70/m}}
+  if(st){const p=toScreen(e);st.dx=p.x-st.ox;st.dy=p.y-st.oy;const m=Math.hypot(st.dx,st.dy);if(m>80){st.ox+=st.dx*(1-80/m);st.oy+=st.dy*(1-80/m);st.dx*=80/m;st.dy*=80/m}}
   else if(state==='play'&&target&&e.buttons)target=toWorld(e)});
 ['pointerup','pointercancel','lostpointercapture'].forEach(n=>cv.addEventListener(n,e=>sticks.delete(e.pointerId)));
 cv.addEventListener('contextmenu',e=>e.preventDefault());
@@ -650,10 +652,11 @@ function draw(){
   pops.forEach(p=>{g.globalAlpha=1-p.t/.8;g.fillStyle=p.col;g.font='700 36px Gaegu, sans-serif';g.textAlign='center';g.fillText(p.txt||'+1',p.x,p.y-20-p.t*50);g.globalAlpha=1});
   g.restore();
   if(rain.on&&state==='play'){g.fillStyle='rgba(40,60,40,.17)';g.fillRect(0,0,W,H);g.strokeStyle='rgba(150,200,20,.35)';g.lineWidth=3;for(let i=0;i<26;i++){const x=(i*97+clock*90)%(W+80)-40,y=(i*53+clock*900)%(H+60)-30;g.beginPath();g.moveTo(x,y);g.lineTo(x-8,y+26);g.stroke()}}
-  if(state==='play'&&mode==='dual'&&TOUCH){ // thumb pads for dual play on a touch screen
-    const pad=(x,y,dx,dy,id,on)=>{g.globalAlpha=on?.75:.4;g.fillStyle='rgba(255,250,240,.8)';g.strokeStyle='rgba(45,42,40,.8)';g.lineWidth=4;g.beginPath();g.arc(x,y,62,0,6.283);g.fill();g.stroke();
-      g.fillStyle=id==='yeonu'?'#ee8fe0':'#ffe45c';g.beginPath();g.arc(x+dx*.75,y+dy*.75,28,0,6.283);g.fill();g.stroke();g.globalAlpha=1};
-    ['woohyun','yeonu'].forEach((id,i)=>{const st=[...sticks.values()].find(s=>s.id===id);if(st)pad(st.ox,st.oy,st.dx,st.dy,id,true);else pad(i?W-110:110,H-105,0,0,id,false)});
+  if(state==='play'&&TOUCH){ // thumb-sticks on a touch screen: one at the bottom left in solo play, one in each bottom corner in dual play
+    const pad=(x,y,dx,dy,id,on)=>{g.globalAlpha=on?.8:.5;g.fillStyle='rgba(255,250,240,.8)';g.strokeStyle='rgba(45,42,40,.85)';g.lineWidth=5;g.beginPath();g.arc(x,y,84,0,6.283);g.fill();g.stroke();
+      g.fillStyle='rgba(45,42,40,.55)';[[0,-1],[1,0],[0,1],[-1,0]].forEach(([ax,ay])=>{g.beginPath();g.moveTo(x+ax*72,y+ay*72);g.lineTo(x+ax*56-ay*11,y+ay*56+ax*11);g.lineTo(x+ax*56+ay*11,y+ay*56-ax*11);g.fill()});
+      g.fillStyle=id==='yeonu'?'#ee8fe0':'#ffe45c';g.beginPath();g.arc(x+dx*.6,y+dy*.6,36,0,6.283);g.fill();g.stroke();g.globalAlpha=1};
+    (mode==='dual'?['woohyun','yeonu']:[solo]).forEach((id,i)=>{const st=[...sticks.values()].find(s=>s.id===id);if(st)pad(st.ox,st.oy,st.dx,st.dy,id,true);else pad(i?W-125:125,H-120,0,0,id,false)});
   }
   if(state==='play'&&trash.length&&!trash.some(t=>t.x>cam+20&&t.x<cam+W-20)){ // nothing left on screen: point the way to more trash
     const right=trash.filter(t=>t.x>cam+W/2).length>=trash.length/2,x=(right?W-70:70)+Math.sin(clock*6)*10*(right?1:-1),d=right?1:-1;
@@ -672,10 +675,20 @@ $('bDual').addEventListener('click',()=>start('dual'));
 document.querySelectorAll('[data-who]').forEach(b=>b.addEventListener('click',()=>start('solo',b.dataset.who)));
 $('again').addEventListener('click',()=>start(mode));
 $('next').addEventListener('click',()=>{if(cleared)stage++;else heroes.forEach(h=>h.score=h.before);audio();startStage()}); // a failed stage keeps its score on the pop-up and is only taken back when the retry starts
+/* full screen: the browser only allows it from a tap or click, and iPhone Safari does not offer it at all (the buttons hide themselves there) */
+const fsEl=document.documentElement, fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const canFs=!!((fsEl.requestFullscreen||fsEl.webkitRequestFullscreen)&&(document.fullscreenEnabled||document.webkitFullscreenEnabled));
+function showFull(){document.querySelectorAll('.fs').forEach(b=>{b.textContent=T[lang][fsOn()?'fullOff':'fullOn'];b.style.display=canFs&&(b.id==='bFull2'||state==='title'||state==='end')?'':'none'})}
+function toggleFull(){try{
+  if(fsOn())(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+  else{const p=(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen).call(fsEl);if(p&&p.then)p.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}
+}catch(e){}}
+document.querySelectorAll('.fs').forEach(b=>b.addEventListener('click',toggleFull));
+['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{showFull();resize()}));
 let quitAsk=false;
 function pause(q){if(state!=='play')return;state='pause';quitAsk=q;keys.clear();sticks.clear();target=null;$('pauseH').textContent=T[lang][q?'quitQ':'paused'];$('pause').hidden=false;$('toast').hidden=true}
 function resume(){if(state!=='pause')return;state='play';$('pause').hidden=true}
-function goTitle(){state='title';pickStep(false);['end','clear','pause','how','board'].forEach(id=>$(id).hidden=true);$('hud').hidden=true;$('toast').hidden=true;$('lang').hidden=false;$('title').hidden=false}
+function goTitle(){state='title';pickStep(false);['end','clear','pause','how','board'].forEach(id=>$(id).hidden=true);$('hud').hidden=true;$('toast').hidden=true;$('lang').hidden=false;setTimeout(showFull,0);$('title').hidden=false}
 $('bPause').addEventListener('click',()=>pause(false));
 $('bBoard').addEventListener('click',()=>showBoard(boardMode));
 $('tabSolo').addEventListener('click',()=>showBoard('solo'));
